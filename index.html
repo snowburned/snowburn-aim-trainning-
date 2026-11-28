@@ -406,7 +406,7 @@ body{overflow-x:clip}
 /* ===== aba FACEIT ===== */
 .fcf{max-width:560px;padding:24px}.fcf h2{margin-bottom:6px}.fcf input{margin-bottom:4px}
 .fcf ol{margin:14px 0 4px;padding-left:18px;color:var(--mu);font-size:13px;line-height:1.7}.fcf ol b{color:var(--tx);font-weight:600}
-.fcf .btn{margin-top:16px}
+.fcf .btn{margin-top:16px}.fcf a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .fcerr{margin:14px 0 0;padding:11px 14px;border-radius:12px;border:1px solid #5a2226;background:rgba(255,45,45,.08);color:#ff8d8d;font-size:13px;line-height:1.5}
 .fch{display:flex;align-items:center;gap:20px;padding:22px;flex-wrap:wrap;margin-bottom:18px}
 .fcav{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid #5a2226;background:#141414;flex:none;display:grid;place-items:center;font-size:32px;font-weight:700;color:var(--mu);overflow:hidden}
@@ -837,7 +837,7 @@ addEventListener("scroll",dk,{passive:true});addEventListener("resize",ind);if(d
 
 
 /* ===== FACEIT: dados do usuário (chave e nickname ficam só neste navegador) ===== */
-var FC={key:"",nick:"",data:null,busy:false,err:""};
+var FC={key:"",nick:"",data:null,busy:false,err:"",id:"",logged:false};
 try{var f0=JSON.parse(localStorage.getItem("cs2tt_faceit")||"null");if(f0){FC.key=f0.key||"";FC.nick=f0.nick||"";FC.data=f0.data||null}}catch(e){}
 function fcPersist(){try{localStorage.setItem("cs2tt_faceit",JSON.stringify({key:FCP?"":FC.key,nick:FC.nick,data:FC.data}))}catch(e){}}
 var FCP=/^https?:$/.test(location.protocol); /* hospedado: usa o proxy /api/faceit (a chave fica no servidor) */
@@ -861,27 +861,44 @@ function fcMsg(e){var m=(e&&e.message)||"";
   if(e instanceof TypeError)return "Não consegui falar com a FACEIT. Pode ser falta de internet ou bloqueio do navegador (CORS).";
   return "Erro ao buscar na FACEIT ("+m+")."}
 function fcFetch(){
-  if(!FC.nick||(!FCP&&!FC.key)){FC.err=FCP?"Informe seu nickname da FACEIT.":"Informe o nickname e a chave de API.";return render()}
+  if((!FC.nick&&!FC.id)||(!FCP&&!FC.key)){FC.err=FCP?"Informe seu nickname da FACEIT.":"Informe o nickname e a chave de API.";return render()}
   FC.busy=true;FC.err="";render();
-  fcApi("/players?nickname="+encodeURIComponent(FC.nick)).then(function(p){
+  fcApi(FC.id?"/players/"+encodeURIComponent(FC.id):"/players?nickname="+encodeURIComponent(FC.nick)).then(function(p){
     var g=p.games&&p.games.cs2;if(!g)throw new Error("nocs2");
     var id=p.player_id;
     return Promise.all([fcApi("/players/"+id+"/stats/cs2").catch(function(){return{}}),fcApi("/players/"+id+"/games/cs2/stats?limit=20").catch(function(){return{items:[]}})]).then(function(r){
       FC.data={at:Date.now(),player:{id:id,nick:p.nickname,avatar:p.avatar||"",country:p.country||"",url:(p.faceit_url||"").replace("{lang}","pt"),level:+g.skill_level||0,elo:+g.faceit_elo||0,region:g.region||""},stats:(r[0]&&r[0].lifetime)||{},matches:((r[1]&&r[1].items)||[]).map(function(x){return x.stats||x})};
       FC.nick=p.nickname||FC.nick;FC.busy=false;fcPersist();render()})
   }).catch(function(e){FC.busy=false;FC.err=fcMsg(e);render()})}
-function fcMaybe(){if(FC.nick&&(FCP||FC.key)&&!FC.busy&&(!FC.data||Date.now()-FC.data.at>9e5))fcFetch()}
-function fcConnect(){var n=document.getElementById("fcn"),k=document.getElementById("fck");if(n)FC.nick=n.value.trim();if(k&&!FCP)FC.key=k.value.trim();fcFetch()}
-function fcDisc(){FC.data=null;FC.key="";FC.nick="";FC.err="";try{localStorage.removeItem("cs2tt_faceit")}catch(e){}render()}
+function fcMaybe(){if((FC.nick||FC.id)&&(FCP||FC.key)&&!FC.busy&&(!FC.data||Date.now()-FC.data.at>9e5))fcFetch()}
+function fcConnect(){FC.id="";var n=document.getElementById("fcn"),k=document.getElementById("fck");if(n)FC.nick=n.value.trim();if(k&&!FCP)FC.key=k.value.trim();fcFetch()}
+function fcDisc(){if(FC.logged&&FCP)fetch("/api/auth/logout",{method:"POST"}).catch(function(){});FC.id="";FC.logged=false;FC.data=null;FC.key="";FC.nick="";FC.err="";try{localStorage.removeItem("cs2tt_faceit")}catch(e){}render()}
 document.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&ev.target&&(ev.target.id==="fcn"||ev.target.id==="fck"))fcConnect()});
+/* ===== login com FACEIT (OAuth): o servidor guarda a sessão num cookie ===== */
+function fcAuth(){if(!FCP)return Promise.resolve();
+  return fetch("/api/auth/me",{headers:{"Accept":"application/json"}}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(j&&j.logged){if(FC.data&&FC.data.player&&FC.data.player.id!==j.id)FC.data=null;FC.id=j.id;FC.logged=true;if(j.nick)FC.nick=j.nick}
+    else{FC.logged=false;FC.id=""}}).catch(function(){})}
+function fcLoginMsg(c){
+  if(c==="denied")return "Login cancelado na FACEIT.";
+  if(c==="missing_oauth")return "O login com a FACEIT ainda não foi configurado no servidor (falta a variável FACEIT_CLIENT_ID na Vercel).";
+  if(c==="bad_state")return "A sessão de login expirou. Clique em Entrar com FACEIT e tente de novo.";
+  if(c==="token_failed")return "A FACEIT recusou o login. Confira o Client ID e a Redirect URL no App Studio.";
+  if(c==="userinfo_failed")return "Não consegui ler seu perfil na FACEIT depois do login.";
+  return "Não foi possível entrar com a FACEIT ("+c+")."}
+function fcLogged(){
+  return '<div class="card fcf fade"><h2>Conectado como '+esc(FC.nick||"jogador")+'</h2><p class="mu sm" style="margin:0 0 6px">Login feito com a sua conta da FACEIT.</p>'
+  +(FC.err?'<div class="fcerr">'+esc(FC.err)+'</div>':'')
+  +'<button class="btn cta" data-a="fcrefresh"'+(FC.busy?' disabled':'')+'>'+(FC.busy?'Carregando...':'Carregar estatísticas')+'</button> <button class="btn g d" data-a="fcdisc">Sair</button></div>'}
 function fcNum(v){var n=parseFloat(String(v==null?"":v).replace(",","."));return isNaN(n)?null:n}
 function fcLt(st,keys){for(var i=0;i<keys.length;i++){if(st[keys[i]]!=null&&st[keys[i]]!=="")return st[keys[i]]}return null}
 function fcMap(m){m=String(m||"").replace(/^(de|cs)_/,"");if(!m)return"Mapa";if(m==="dust2")return"Dust II";return m.charAt(0).toUpperCase()+m.slice(1)}
 function fcAgo(ms){ms=+ms;if(!ms)return"";if(ms<1e12)ms*=1000;var s=(Date.now()-ms)/1000;if(s<3600)return"há "+Math.max(1,Math.round(s/60))+" min";if(s<86400)return"há "+Math.round(s/3600)+" h";var d=Math.round(s/86400);return d<30?"há "+d+" d":new Date(ms).toLocaleDateString("pt-BR")}
 function fcLvColor(l){return l>=10?"#fe1f00":l>=8?"#ff6309":l>=4?"#ffc800":l>=2?"#1ce400":"#cfcfd6"}
 function fcForm(){
+  if(FC.logged)return fcLogged();
   return '<div class="card fcf fade"><h2>Conectar sua conta</h2><p class="mu sm" style="margin:0 0 6px">Puxa seu level, ELO, estatísticas e as últimas partidas de CS2 direto da FACEIT.</p>'
-  +'<label>Nickname da FACEIT</label><input id="fcn" placeholder="Seu nickname exato" autocomplete="off" value="'+esc(FC.nick)+'">'
+  +(FCP?'<a class="btn cta" href="/api/auth/login">Entrar com FACEIT</a><p class="mu xs" style="margin:18px 0 2px">Ou, sem fazer login, digite só o nickname:</p>':'')+'<label>Nickname da FACEIT</label><input id="fcn" placeholder="Seu nickname exato" autocomplete="off" value="'+esc(FC.nick)+'">'
   +(FCP?'<p class="mu xs" style="margin:12px 0 0;line-height:1.6">Os dados chegam pelo servidor do site. A chave da FACEIT fica guardada lá, não no seu navegador.</p>':'<label>Chave de API</label><input id="fck" type="password" placeholder="Cole sua chave aqui" autocomplete="off" value="'+esc(FC.key)+'">'
   +'<ol><li>Acesse <b>developers.faceit.com</b> e entre com sua conta.</li><li>Em <b>API Keys</b>, crie uma chave do tipo <b>Server side</b>.</li><li>Cole a chave acima. Ela fica salva só neste navegador.</li></ol>')
   +(FC.err?'<div class="fcerr">'+esc(FC.err)+'</div>':'')
@@ -950,5 +967,8 @@ var NCW=(function(){
   var app=document.getElementById("app");
   if(app)new MutationObserver(bind).observe(app,{childList:true,subtree:true});
   api.bind=bind;return api})();
-render();load().then(render);
+(function(){var u=new URLSearchParams(location.search),ok=u.get("faceit")==="ok",er=u.get("faceit_error");
+  if(ok||er){view="faceit";if(er)FC.err=fcLoginMsg(er);try{history.replaceState(null,"",location.pathname)}catch(e){}}
+  render();load().then(render);
+  fcAuth().then(function(){render();if(view==="faceit"){if(ok&&FC.id)fcFetch();else fcMaybe()}})})();
 </script></body></html>
