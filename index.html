@@ -487,6 +487,37 @@ body{overflow-x:clip}
 @keyframes slGrow{0%{transform:scaleY(0);background:#ff2d2d;box-shadow:0 0 8px #ff2d2d}100%{transform:scaleY(1);background:#3a1014;box-shadow:0 0 0 transparent}}
 @keyframes stubGrow{0%{transform:scaleX(0);background:#ff4040}100%{transform:scaleX(1);background:#5a2226}}
 @media(prefers-reduced-motion:reduce){.nc:before,.nc:after,.sl:before,.sb2:before,.nc .wr:before,.nc .wr:after{animation:none!important}.nc .wr b{display:none}}
+/* ===== FACEIT compacto + rating ===== */
+.fcc .fch{padding:12px 16px;gap:14px;margin-bottom:10px}
+.fcc .fcav{width:52px;height:52px;font-size:22px}
+.fcc .fcid h2{font-size:20px;margin:0 0 2px}
+.fcc .fclv{width:44px;height:44px;font-size:19px;border-width:3px}
+.fcc .fcelo b{font-size:22px}.fcc .fcelo span{font-size:10px}
+.fcc .fcact{gap:6px}.fcc .fcact .btn{padding:6px 10px;font-size:12px}
+.fcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:0 0 10px}
+.fcs .t{background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:9px 12px;min-width:0}
+.fcs .t b{display:block;font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:25px;line-height:1.05;font-variant-numeric:tabular-nums}
+.fcs .t span{display:block;font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:var(--mu);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcc .fcform{margin:0 0 10px}.fcc .fcpill{width:24px;height:24px;font-size:11px;border-radius:7px}
+.fcc .fcchart{padding:12px 14px 6px;margin-bottom:10px}.fcc .fcchart h2{font-size:15px}
+.fcc .fcl{gap:5px}
+.fcc .fm{grid-template-columns:28px 1.3fr 1fr .6fr .6fr .7fr;gap:10px;padding:7px 12px;border-radius:10px}
+.fcc .fm .fr{width:24px;height:24px;font-size:11px;border-radius:7px}
+.fcc .fmm b{font-size:13.5px}
+.fcc .fkd,.fcc .fkd.up,.fcc .fkd.dn{font-size:13px;color:var(--mu);font-weight:600}
+.fcc .frt{font-weight:800;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.fcc .fcmore{width:100%;margin-top:8px}
+.fcr{padding:14px 16px;margin-bottom:14px}.fcr .top{margin-bottom:10px}
+.fcr svg{width:100%;height:auto;display:block;overflow:visible}
+.fcr .rlg{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--mu);margin:6px 0 2px}.fcr .rlg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.fccmp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
+.fccmp>div{background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;min-width:0}
+.fccmp span{display:block;font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:var(--mu)}
+.fccmp b{display:block;font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:24px;line-height:1.1}
+.fccmp em{font-style:normal;font-size:11px;color:var(--mu)}
+.fcr .rw{display:grid;grid-template-columns:46px 1fr 70px 48px 64px;gap:8px;align-items:center;padding:6px 2px;border-top:1px solid var(--ln);font-size:13px;font-variant-numeric:tabular-nums}
+.fcr .rw b{text-align:right}.fcr .rw .ok{color:#ff6b6b;font-size:11px;text-align:right}.fcr .rw .mu{font-size:12px}
+@media(max-width:620px){.fcc .fm{grid-template-columns:28px 1fr auto auto;gap:8px}.fccmp b{font-size:21px}.fcs .t b{white-space:nowrap;font-size:22px}.fcs .t span{letter-spacing:.4px;font-size:9.5px}}
 /* ===== tela de login ===== */
 html.lgo{overflow:hidden}
 #lg{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));background:radial-gradient(900px 480px at 50% -8%,rgba(225,6,0,.24),transparent 70%),linear-gradient(118deg,transparent 62%,rgba(255,45,45,.06) 62.15%,transparent 62.5%),#070707}
@@ -615,7 +646,8 @@ function renderHist(){
     h+='<div class="card hc"><div class="top"><div><h2'+(o.r?'':' class="mu"')+'>'+esc(o.r?o.r.name:"Rotina removida")+'</h2><div class="mu xs">'+o.n+'/'+o.t+' itens · '+fd(o.m)+'</div></div><div class="hp">'+o.p+'%</div></div><div class="bar"><i style="width:'+o.p+'%"></i></div>'
       +(o.names.length?'<div class="chips">'+o.names.slice(0,6).map(function(x){return '<i class="on">✓ '+esc(x||"Sem nome")+'</i>'}).join("")+(o.names.length>6?'<i>+'+(o.names.length-6)+'</i>':'')+'</div>':'')+'</div>'});
   return h+'</div></div>'}
-function renderPerf(){return renderPerf0().replace(/#ff5a00/g,"#ff2d2d")}
+function renderPerf(){var o=renderPerf0().replace(/#ff5a00/g,"#ff2d2d"),mk='<div class="card"><div class="top"><div><h2>Últimos 14 dias</h2>',i=o.indexOf(mk),r=fcRatingSection();
+  return i>-1?o.slice(0,i)+r+o.slice(i):o+r}
 function renderPerf0(){
   if(!S.routines.length)return '<div class="card empty fade"><h2>Sem dados ainda</h2><p class="mu">Crie uma rotina e marque blocos para ver seu desempenho.</p><button class="btn" data-a="new">Criar rotina</button></div>';
   var r=S.routines.find(function(x){return x.id===S.sel})||S.routines[0],bl=r.blocks,ids={},A=[],i,d,k,a,sc;
@@ -821,11 +853,12 @@ function render(){var a=$("#app"),m=document.querySelector(".ov"),sy=m?m.scrollT
 /* events */
 document.addEventListener("click",function(ev){
   var n=ev.target.closest("[data-v],[data-a]");if(!n)return;
-  if(n.dataset.v){view=n.dataset.v;edit=null;render();if(view==="faceit")fcMaybe();return}
+  if(n.dataset.v){view=n.dataset.v;edit=null;render();if(view==="faceit"||view==="perf")fcMaybe();return}
   var a=n.dataset.a,id=n.dataset.id,r;
   if(a==="fcsave")fcConnect();
   else if(a==="fcrefresh")fcFetch();
   else if(a==="fcdisc")fcDisc();
+  else if(a==="fcmore"){FC.more=!FC.more;render()}
   else if(a==="tog")toggle(n.dataset.r,n.dataset.b);
   else if(a==="new"){edit={isNew:true,id:uid_(),name:"",desc:"",repeat:"weekly",days:[],date:ymd(),blocks:[]};render()}
   else if(a==="edit"){r=S.routines.find(function(x){return x.id===id});edit=JSON.parse(JSON.stringify(r));edit.days=edit.days||[];render()}
@@ -860,7 +893,7 @@ addEventListener("scroll",dk,{passive:true});addEventListener("resize",ind);if(d
 
 
 /* ===== FACEIT: dados do usuário (chave e nickname ficam só neste navegador) ===== */
-var FC={key:"",nick:"",data:null,busy:false,err:"",id:"",logged:false};
+var FC={key:"",nick:"",data:null,busy:false,err:"",id:"",logged:false,more:false};
 try{var f0=JSON.parse(localStorage.getItem("cs2tt_faceit")||"null");if(f0){FC.key=f0.key||"";FC.nick=f0.nick||"";FC.data=f0.data||null}}catch(e){}
 function fcPersist(){try{localStorage.setItem("cs2tt_faceit",JSON.stringify({key:FCP?"":FC.key,nick:FC.nick,data:FC.data}))}catch(e){}}
 var FCP=/^https?:$/.test(location.protocol); /* hospedado: usa o proxy /api/faceit (a chave fica no servidor) */
@@ -890,8 +923,8 @@ function fcFetch(){
   fcApi(FC.id?"/players/"+encodeURIComponent(FC.id):"/players?nickname="+encodeURIComponent(FC.nick)).then(function(p){
     var g=p.games&&p.games.cs2;if(!g)throw new Error("nocs2");
     var id=p.player_id;
-    return Promise.all([fcApi("/players/"+id+"/stats/cs2").catch(function(){return{}}),fcApi("/players/"+id+"/games/cs2/stats?limit=20").catch(function(){return{items:[]}})]).then(function(r){
-      FC.data={at:Date.now(),player:{id:id,nick:p.nickname,avatar:p.avatar||"",country:p.country||"",url:(p.faceit_url||"").replace("{lang}","pt"),level:+g.skill_level||0,elo:+g.faceit_elo||0,region:g.region||""},stats:(r[0]&&r[0].lifetime)||{},matches:((r[1]&&r[1].items)||[]).map(function(x){return x.stats||x})};
+    return Promise.all([fcApi("/players/"+id+"/stats/cs2").catch(function(){return{}}),fcApi("/players/"+id+"/games/cs2/stats?limit=50").catch(function(){return{items:[]}})]).then(function(r){
+      FC.data={at:Date.now(),player:{id:id,nick:p.nickname,avatar:p.avatar||"",country:p.country||"",url:(p.faceit_url||"").replace("{lang}","pt"),level:+g.skill_level||0,elo:+g.faceit_elo||0,region:g.region||""},stats:(r[0]&&r[0].lifetime)||{},matches:((r[1]&&r[1].items)||[]).map(function(x){return fcSlim(x.stats||x)})};
       FC.nick=p.nickname||FC.nick;FC.busy=false;fcPersist();render()})
   }).catch(function(e){FC.busy=false;FC.err=fcMsg(e);render()})}
 function fcMaybe(){if((FC.nick||FC.id)&&(FCP||FC.key)&&!FC.busy&&(!FC.data||Date.now()-FC.data.at>9e5))fcFetch()}
@@ -937,42 +970,100 @@ function fcForm(){
   +'<ol><li>Acesse <b>developers.faceit.com</b> e entre com sua conta.</li><li>Em <b>API Keys</b>, crie uma chave do tipo <b>Server side</b>.</li><li>Cole a chave acima. Ela fica salva só neste navegador.</li></ol>')
   +(FC.err?'<div class="fcerr">'+esc(FC.err)+'</div>':'')
   +'<button class="btn cta" data-a="fcsave"'+(FC.busy?' disabled':'')+'>'+(FC.busy?'Conectando...':'Conectar')+'</button></div>'}
-function fcChart(ms){
-  var pts=ms.slice().reverse().map(function(m){return{kd:fcNum(m["K/D Ratio"]),w:String(m.Result)==="1"}}).filter(function(p){return p.kd!=null});
-  if(pts.length<2)return"";
-  var W=600,H=150,pl=30,pr=8,pt=10,pb=18,lo=Math.min(0.4,Math.min.apply(null,pts.map(function(p){return p.kd}))-0.1),hi=Math.max(1.6,Math.max.apply(null,pts.map(function(p){return p.kd}))+0.1);
-  var X=function(i){return pl+i*(W-pl-pr)/(pts.length-1)},Y=function(v){return pt+(hi-v)/(hi-lo)*(H-pt-pb)};
-  var line=pts.map(function(p,i){return(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.kd).toFixed(1)}).join(" "),area=line+" L"+X(pts.length-1).toFixed(1)+" "+(H-pb)+" L"+X(0).toFixed(1)+" "+(H-pb)+" Z";
-  var avg=pts.reduce(function(a,p){return a+p.kd},0)/pts.length;
-  return '<div class="card fcchart fade"><div class="top"><div><h2>K/D nas últimas '+pts.length+' partidas</h2><div class="mu xs">Média '+avg.toFixed(2)+' · linha tracejada = 1.00</div></div></div>'
-  +'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de K/D"><defs><linearGradient id="fcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2d2d" stop-opacity=".32"/><stop offset="1" stop-color="#ff2d2d" stop-opacity="0"/></linearGradient></defs>'
+/* ===== rating em partidas: calculado só com kills, mortes e rounds ===== */
+var FCK=["Map","Result","Final Score","Score","Kills","Deaths","Assists","K/D Ratio","K/R Ratio","Headshots %","Headshots","MVPs","Rounds","Match Finished At","Updated At","Triple Kills","Quadro Kills","Penta Kills"];
+function fcSlim(x){var o={};FCK.forEach(function(k){if(x[k]!=null)o[k]=x[k]});return o}
+function fcRounds(m){
+  var r=fcNum(m.Rounds);if(r>0)return r;
+  var sc=String(m["Final Score"]||m.Score||"").match(/\d+/g);
+  if(sc&&sc.length>=2){var t=+sc[0]+ +sc[1];if(t>0)return t}
+  var kr=fcNum(m["K/R Ratio"]),k=fcNum(m.Kills);
+  if(kr>0&&k!=null)return Math.round(k/kr);
+  return null}
+/* 1.00 = jogador médio: mistura kills por round e sobrevivência (rounds sem morrer) */
+function fcRating(m){
+  var k=fcNum(m.Kills),d=fcNum(m.Deaths),r=fcRounds(m);
+  if(k==null||d==null||!r)return null;
+  var kpr=k/r,spr=Math.max(0,(r-d)/r);
+  return(kpr/0.679+0.7*spr/0.317)/1.7}
+function fcRc(v){return v>=1.05?"#4be08f":v<0.95?"#ff6b6b":"#ececf3"}
+function fcAvg(a,f){return a.length?a.reduce(function(s,p){return s+f(p)},0)/a.length:null}
+function fcTs(m){var t=+(m["Match Finished At"]||m["Updated At"]||0);if(!t)return 0;return t<1e12?t*1000:t}
+/* série em ordem cronológica (antiga → nova); "tr" = havia treino concluído no dia da partida */
+function fcSeries(ms){
+  return ms.slice().reverse().map(function(m){
+    var k=fcNum(m.Kills),d=fcNum(m.Deaths),ts=fcTs(m),day=ts?ymd(new Date(ts)):"",dn=day&&S.done[day]?S.done[day]:null,tr=false,kd=fcNum(m["K/D Ratio"]);
+    if(dn)Object.keys(dn).forEach(function(rid){if((dn[rid]||[]).length)tr=true});
+    return{m:m,k:k,d:d,kd:kd!=null?kd:(k!=null&&d?k/d:null),rt:fcRating(m),w:String(m.Result)==="1",day:day,tr:tr}
+  }).filter(function(p){return p.rt!=null})}
+function fcRBars(P){
+  var W=600,H=120,pl=26,pr=4,pt=8,pb=6,n=P.length,mx=Math.max(1.6,Math.max.apply(null,P.map(function(p){return p.rt}))+.1),bw=(W-pl-pr)/n,
+   Y=function(v){return pt+(mx-v)/mx*(H-pt-pb)},s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Rating por partida">';
+  s+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(1).toFixed(1)+'" y2="'+Y(1).toFixed(1)+'" stroke="#8a3a40" stroke-dasharray="4 5"/><text x="0" y="'+(Y(1)+4).toFixed(1)+'" fill="#8d8d97" font-size="11">1.0</text>';
+  P.forEach(function(p,i){var w=Math.max(2,bw*.72),x=pl+i*bw+(bw-w)/2,y=Y(p.rt);
+    s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+Math.max(1,Y(0)-y).toFixed(1)+'" rx="2" fill="'+(p.tr?"#ff2d2d":"#3a3a48")+'"><title>'+(p.day?fdt(p.day)+" · ":"")+p.k+" kills / "+p.d+" mortes · rating "+p.rt.toFixed(2)+(p.tr?" · dia de treino":"")+'</title></rect>'});
+  return s+'</svg>'}
+function fcRatingSection(){
+  var d=FC.data,P=d&&d.matches?fcSeries(d.matches):[],f=function(p){return p.rt},
+   hd='<div class="top"><div><h2>Rating nas partidas</h2><div class="mu xs">Seu jogo medido por kills e mortes, ao lado dos dias em que você treinou.</div></div></div>';
+  if(!P.length)return '<div class="card fcr fade">'+hd+'<p class="mu sm" style="margin:2px 0 12px">'+(FC.busy?"Carregando as partidas da FACEIT...":d?"Não encontrei partidas com kills e mortes para calcular o rating.":"Conecte a sua conta da FACEIT para calcular o rating das suas partidas.")+'</p>'+((FC.busy||d)?'':'<button class="btn cta" data-v="faceit">Conectar FACEIT</button>')+'</div>';
+  var n=P.length,K=0,D=0;P.forEach(function(p){K+=p.k;D+=p.d});
+  var rt=fcAvg(P,f),wr=Math.round(P.filter(function(p){return p.w}).length/n*100),half=Math.floor(n/2),
+   tr=P.filter(function(p){return p.tr}),nt=P.filter(function(p){return !p.tr}),
+   trend=n>=6?fcAvg(P.slice(half),f)-fcAvg(P.slice(0,half),f):null,
+   t=function(v,l,c){return '<div class="t"><b'+(c?' style="color:'+c+'"':'')+'>'+v+'</b><span>'+l+'</span></div>'};
+  var h='<div class="card fcr fade">'+hd+'<div class="fcs">'+t(rt.toFixed(2),"Rating médio",fcRc(rt))+t(D?(K/D).toFixed(2):"—","K/D")+t(K+" · "+D,"Kills · Mortes")+t(wr+"%","Win rate")
+   +t(trend==null?"—":(trend>=0?"+":"")+trend.toFixed(2),"Tendência",trend==null?"":trend>=.02?"#4be08f":trend<=-.02?"#ff6b6b":"")+t(tr.length+"/"+n,"Em dia de treino")+'</div>'
+   +fcRBars(P)+'<div class="rlg"><span><i style="background:#ff2d2d"></i>Dia com treino</span><span><i style="background:#3a3a48"></i>Dia sem treino</span><span>Últimas '+n+' partidas · tracejado = 1.00</span></div>';
+  if(tr.length&&nt.length){var a=fcAvg(tr,f),b=fcAvg(nt,f),df=a-b,pl=function(x){return x+" partida"+(x>1?"s":"")};
+    h+='<div class="fccmp"><div><span>Dias com treino</span><b style="color:'+fcRc(a)+'">'+a.toFixed(2)+'</b><em>'+pl(tr.length)+'</em></div><div><span>Dias sem treino</span><b style="color:'+fcRc(b)+'">'+b.toFixed(2)+'</b><em>'+pl(nt.length)+'</em></div><div><span>Diferença</span><b style="color:'+(df>=0?"#4be08f":"#ff6b6b")+'">'+(df>=0?"+":"")+df.toFixed(2)+'</b><em>de rating</em></div></div>';
+    if(tr.length<5||nt.length<5)h+='<p class="mu xs" style="margin:6px 0 0">Poucas partidas em um dos grupos: leia como indício, não como conclusão.</p>'}
+  else h+='<p class="mu xs" style="margin:10px 0 0">'+(tr.length?"Todas as partidas foram em dias de treino, então ainda não há dias sem treino para comparar.":"Nenhuma partida caiu em um dia com treino concluído. Marque os treinos do dia no Dashboard para o site comparar o seu rating com e sem treino.")+'</p>';
+  h+='<div class="mu xs up" style="margin:14px 0 4px;letter-spacing:1.2px">Últimas partidas · kills / mortes</div>'+P.slice().reverse().slice(0,8).map(function(p){
+    return '<div class="rw"><span class="mu">'+(p.day?fdt(p.day):"—")+'</span><span>'+esc(fcMap(p.m.Map))+'</span><span>'+p.k+' / '+p.d+'</span><b style="color:'+fcRc(p.rt)+'">'+p.rt.toFixed(2)+'</b><span class="'+(p.tr?"ok":"mu")+'">'+(p.tr?"✓ treino":"")+'</span></div>'}).join("");
+  return h+'<p class="mu xs" style="margin:10px 0 0;line-height:1.5">Rating estimado só com kills, mortes e rounds (1.00 ≈ jogador médio). Não é o rating oficial da FACEIT nem da HLTV. “Dia com treino” = qualquer item de rotina concluído na data da partida.</p></div>'}
+
+function fcChart(P){
+  if(P.length<2)return "";
+  var W=600,H=104,pl=28,pr=8,pt=8,pb=8,v=P.map(function(p){return p.rt}),lo=Math.min(.4,Math.min.apply(null,v)-.1),hi=Math.max(1.6,Math.max.apply(null,v)+.1);
+  var X=function(i){return pl+i*(W-pl-pr)/(P.length-1)},Y=function(x){return pt+(hi-x)/(hi-lo)*(H-pt-pb)};
+  var line=P.map(function(p,i){return(i?"L":"M")+X(i).toFixed(1)+" "+Y(p.rt).toFixed(1)}).join(" "),area=line+" L"+X(P.length-1).toFixed(1)+" "+(H-pb)+" L"+X(0).toFixed(1)+" "+(H-pb)+" Z",avg=fcAvg(P,function(p){return p.rt});
+  return '<div class="card fcchart fade"><div class="top"><div><h2>Rating nas últimas '+P.length+' partidas</h2><div class="mu xs">Média '+avg.toFixed(2)+' · tracejado = 1.00 · verde = vitória</div></div></div>'
+  +'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de rating"><defs><linearGradient id="fcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2d2d" stop-opacity=".32"/><stop offset="1" stop-color="#ff2d2d" stop-opacity="0"/></linearGradient></defs>'
   +'<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(1).toFixed(1)+'" y2="'+Y(1).toFixed(1)+'" stroke="#5a2226" stroke-dasharray="4 5"/>'
   +'<text x="0" y="'+(Y(1)+4).toFixed(1)+'" fill="#8d8d97" font-size="11">1.0</text>'
-  +'<path d="'+area+'" fill="url(#fcg)"/><path d="'+line+'" fill="none" stroke="#ff4040" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
-  +pts.map(function(p,i){return '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p.kd).toFixed(1)+'" r="4" fill="#0b0b0b" stroke="'+(p.w?"#4be08f":"#ff6b6b")+'" stroke-width="2"/>'}).join("")
+  +'<path d="'+area+'" fill="url(#fcg)"/><path d="'+line+'" fill="none" stroke="#ff4040" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'
+  +P.map(function(p,i){return '<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p.rt).toFixed(1)+'" r="3.6" fill="#0b0b0b" stroke="'+(p.w?"#4be08f":"#ff6b6b")+'" stroke-width="2"><title>'+p.k+" kills / "+p.d+" mortes · rating "+p.rt.toFixed(2)+'</title></circle>'}).join("")
   +'</svg></div>'}
 function renderFaceit(){
-  var d=FC.data,head='<div class="dash mrh"><div><div class="tag3">FACEIT <b>•</b> CS2</div><h1 class="h1i">Seu perfil <span class="or">FACEIT</span></h1></div><div></div></div>';
-  if(!d)return head+fcForm();
-  var p=d.player,st=d.stats||{},ms=d.matches||[],kp=function(v,l){return '<div class="card"><span class="ico"></span><div><div class="n">'+v+'</div><div class="mu sm">'+l+'</div></div></div>'};
-  var mt=fcLt(st,["Matches"]),wr=fcLt(st,["Win Rate %"]),kd=fcLt(st,["Average K/D Ratio","K/D Ratio"]),hs=fcLt(st,["Average Headshots %","Total Headshots %"]),cs=fcLt(st,["Current Win Streak"]),rr=st["Recent Results"]||[];
-  var h=head+(FC.err?'<div class="fcerr" style="margin:0 0 16px">'+esc(FC.err)+'</div>':'');
+  var d=FC.data;
+  if(!d)return '<div class="dash mrh"><div><div class="tag3">FACEIT <b>•</b> CS2</div><h1 class="h1i">Seu perfil <span class="or">FACEIT</span></h1></div><div></div></div>'+fcForm();
+  var p=d.player,st=d.stats||{},ms=d.matches||[],P=fcSeries(ms).slice(-20),
+   mt=fcLt(st,["Matches"]),wr=fcLt(st,["Win Rate %"]),kd=fcLt(st,["Average K/D Ratio","K/D Ratio"]),hs=fcLt(st,["Average Headshots %","Total Headshots %"]),cs=fcLt(st,["Current Win Streak"]),rr=st["Recent Results"]||[],
+   t=function(v,l,c){return '<div class="t"><b'+(c?' style="color:'+c+'"':'')+'>'+v+'</b><span>'+l+'</span></div>'},
+   rt=fcAvg(P,function(x){return x.rt}),K=0,D=0;
+  P.forEach(function(x){K+=x.k;D+=x.d});
+  var h='<div class="fcc">'+(FC.err?'<div class="fcerr" style="margin:0 0 10px">'+esc(FC.err)+'</div>':'');
   h+='<div class="card fch fade"><div class="fcav">'+(/^https:\/\//.test(p.avatar)?'<img src="'+esc(p.avatar)+'" alt="" referrerpolicy="no-referrer">':esc((p.nick||"?").charAt(0).toUpperCase()))+'</div>'
    +'<div class="fcid"><h2>'+esc(p.nick)+'</h2><div class="mu sm">'+(p.country?'<span>'+esc(String(p.country).toUpperCase())+'</span>':'')+(p.region?'<span>· '+esc(p.region)+'</span>':'')+'</div></div>'
    +(p.level?'<div class="fclv" style="--c:'+fcLvColor(p.level)+'" title="Level FACEIT">'+p.level+'</div>':'')
    +(p.elo?'<div class="fcelo"><b>'+p.elo+'</b><span>ELO</span></div>':'')
    +'<div class="fcact">'+(/^https:\/\//.test(p.url)?'<a class="btn g" href="'+esc(p.url)+'" target="_blank" rel="noopener">Ver na FACEIT</a>':'')+'<button class="btn g" data-a="fcrefresh"'+(FC.busy?' disabled':'')+'>'+(FC.busy?'Atualizando...':'Atualizar')+'</button><button class="btn g d" data-a="fcdisc">Desconectar</button></div></div>';
-  h+='<div class="kp" style="margin:0 0 22px">'+kp(mt!=null?mt:"—","Partidas")+kp(wr!=null?wr+"%":"—","Win rate")+kp(kd!=null?kd:"—","K/D médio")+kp(hs!=null?hs+"%":"—","Headshot médio")+'</div>';
+  h+='<div class="fcs">'+t(mt!=null?mt:"—","Partidas")+t(wr!=null?wr+"%":"—","Win rate")+t(kd!=null?kd:"—","K/D médio")+t(hs!=null?hs+"%":"—","HS médio")
+   +t(rt!=null?rt.toFixed(2):"—","Rating · "+P.length,rt!=null?fcRc(rt):"")+t(P.length?K+" · "+D:"—","Kills · Mortes")+'</div>';
   if(rr.length)h+='<div class="fcform"><span>Últimos resultados</span>'+rr.slice(0,10).map(function(x){var w=String(x)==="1";return '<i class="fcpill '+(w?"w":"l")+'">'+(w?"V":"D")+'</i>'}).join("")+(cs!=null?'<span style="margin-left:10px">Sequência atual: '+esc(cs)+'</span>':'')+'</div>';
-  h+=fcChart(ms);
-  if(ms.length){h+='<h2 style="margin:6px 0 12px">Últimas partidas</h2><div class="fcl">'+ms.map(function(m){
-    var w=String(m.Result)==="1",k=fcNum(m["K/D Ratio"]),sc=String(m["Final Score"]||m.Score||"").replace(/\s*\/\s*/," – "),hsm=fcNum(m["Headshots %"]);
-    return '<div class="fm '+(w?"w":"l")+'"><span class="fr">'+(w?"V":"D")+'</span><div class="fmm"><b>'+esc(fcMap(m.Map))+'</b><span class="mu xs">'+esc(sc)+(sc?" · ":"")+esc(fcAgo(m["Match Finished At"]||m["Updated At"]))+'</span></div>'
-     +'<span class="fk">'+esc(m.Kills!=null?m.Kills:"-")+' / '+esc(m.Deaths!=null?m.Deaths:"-")+' / '+esc(m.Assists!=null?m.Assists:"-")+'</span>'
-     +'<span class="mu xs fhs">'+(hsm!=null?Math.round(hsm)+"% HS":"")+'</span>'
-     +'<span class="fkd '+(k!=null&&k>=1?"up":"dn")+'">'+(k!=null?k.toFixed(2):"-")+'</span></div>'}).join("")+'</div>'}
+  h+=fcChart(P);
+  if(ms.length){var lim=FC.more?ms.length:10;
+    h+='<h2 style="margin:4px 0 8px;font-size:16px">Últimas partidas</h2><div class="fcl">'+ms.slice(0,lim).map(function(m){
+      var w=String(m.Result)==="1",k=fcNum(m["K/D Ratio"]),sc=String(m["Final Score"]||m.Score||"").replace(/\s*\/\s*/," – "),hsm=fcNum(m["Headshots %"]),r=fcRating(m);
+      return '<div class="fm '+(w?"w":"l")+'"><span class="fr">'+(w?"V":"D")+'</span><div class="fmm"><b>'+esc(fcMap(m.Map))+'</b><span class="mu xs">'+esc(sc)+(sc?" · ":"")+esc(fcAgo(m["Match Finished At"]||m["Updated At"]))+'</span></div>'
+       +'<span class="fk">'+esc(m.Kills!=null?m.Kills:"-")+' / '+esc(m.Deaths!=null?m.Deaths:"-")+' / '+esc(m.Assists!=null?m.Assists:"-")+'</span>'
+       +'<span class="mu xs fhs">'+(hsm!=null?Math.round(hsm)+"% HS":"")+'</span>'
+       +'<span class="fkd">'+(k!=null?k.toFixed(2):"-")+'</span>'
+       +'<span class="frt"'+(r!=null?' style="color:'+fcRc(r)+'"':'')+'>'+(r!=null?r.toFixed(2):"-")+'</span></div>'}).join("")+'</div>'
+     +(ms.length>10?'<button class="btn g fcmore" data-a="fcmore">'+(FC.more?"Mostrar menos":"Ver todas ("+ms.length+")")+'</button>':'')}
   else h+='<div class="card empty">Não consegui carregar o histórico de partidas desta vez. Tente atualizar.</div>';
-  h+='<div class="fcft">Atualizado '+esc(fcAgo(d.at))+' · dados da FACEIT Data API</div>';
+  h+='<div class="fcft">Atualizado '+esc(fcAgo(d.at))+' · dados da FACEIT Data API · rating estimado por kills, mortes e rounds (1.00 ≈ médio)</div></div>';
   return h}
 
 /* revelação dos conectores: cada card "liga" uma única vez quando entra na tela */
