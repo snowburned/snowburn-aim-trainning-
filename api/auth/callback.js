@@ -5,10 +5,15 @@ const { makeSession, parseCookies, cookie, siteOrigin, SESSION_DAYS } = require(
 const TOKEN_URL = "https://api.faceit.com/auth/v1/oauth/token";
 const USERINFO_URL = "https://api.faceit.com/auth/v1/resources/userinfo";
 
-function back(res, err, extra) {
+function back(res, err, extra, detail) {
   res.statusCode = 302;
   res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Location", err ? "/?faceit_error=" + err : "/?faceit=ok");
+  res.setHeader(
+    "Location",
+    err
+      ? "/?faceit_error=" + err + (detail ? "&faceit_detail=" + encodeURIComponent(String(detail).slice(0, 160)) : "")
+      : "/?faceit=ok"
+  );
   if (extra) res.setHeader("Set-Cookie", extra);
   res.end();
 }
@@ -30,29 +35,36 @@ module.exports = async function handler(req, res) {
   if (dot < 1 || state !== q.state) return back(res, "bad_state", clearOauth);
 
   try {
-    const headers = {
-      "Content-Type": "application/x-www-form-urlencoded",
-      Accept: "application/json",
+    const redirectUri = siteOrigin(req) + "/api/auth/callback";
+    const exchange = (withBasic) => {
+      const headers = {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Accept: "application/json",
+      };
+      const form = {
+        grant_type: "authorization_code",
+        code: q.code,
+        redirect_uri: redirectUri,
+        code_verifier: verifier,
+      };
+      if (withBasic) {
+        // Com secret (ou, sem secret, com a senha vazia): autenticação Basic.
+        headers.Authorization = "Basic " + Buffer.from(clientId + ":" + (clientSecret || "")).toString("base64");
+      } else {
+        form.client_id = clientId; // PKCE: o cliente se identifica só pelo ID
+      }
+      return fetch(TOKEN_URL, { method: "POST", headers, body: new URLSearchParams(form).toString() });
     };
-    const form = {
-      grant_type: "authorization_code",
-      code: q.code,
-      redirect_uri: siteOrigin(req) + "/api/auth/callback",
-      code_verifier: verifier,
-    };
-    if (clientSecret) {
-      headers.Authorization = "Basic " + Buffer.from(clientId + ":" + clientSecret).toString("base64");
-    } else {
-      form.client_id = clientId; // PKCE sem secret: o cliente se identifica só pelo ID
+
+    // Com secret: Basic. Sem secret: tenta o jeito PKCE puro e, se a FACEIT recusar, Basic com senha vazia.
+    let tr = await exchange(!!clientSecret);
+    if (!tr.ok && !clientSecret) tr = await exchange(true);
+    if (!tr.ok) {
+      const txt = await tr.text().catch(() => "");
+      return back(res, "token_failed", clearOauth, tr.status + " " + txt.replace(/\s+/g, " "));
     }
-    const tr = await fetch(TOKEN_URL, {
-      method: "POST",
-      headers,
-      body: new URLSearchParams(form).toString(),
-    });
-    if (!tr.ok) return back(res, "token_failed", clearOauth);
     const tk = await tr.json();
-    if (!tk || !tk.access_token) return back(res, "token_failed", clearOauth);
+    if (!tk || !tk.access_token) return back(res, "token_failed", clearOauth, "sem access_token");
 
     const ur = await fetch(USERINFO_URL, {
       headers: { Authorization: "Bearer " + tk.access_token, Accept: "application/json" },
