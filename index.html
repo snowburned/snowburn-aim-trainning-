@@ -849,11 +849,12 @@ function fcApi(path){
     if(r.status===401||r.status===403)throw new Error("auth");
     if(r.status===404)throw new Error("notfound");
     if(r.status===429)throw new Error("rate");
-    if(r.status===500&&FCP)return r.json().catch(function(){return{}}).then(function(j){throw new Error(j&&j.error==="missing_key"?"missing_key":"http 500")});
+    if(r.status===500&&FCP)return r.json().catch(function(){return{}}).then(function(j){throw new Error(j&&j.error==="missing_key"?"missing_key":j&&j.error==="bad_key_format"?"bad_key_format":"http 500")});
     if(!r.ok)throw new Error("http "+r.status);
     return r.json()})}
 function fcMsg(e){var m=(e&&e.message)||"";
   if(m==="missing_key")return "O servidor do site ainda não tem a chave da FACEIT. Configure a variável FACEIT_API_KEY na Vercel e faça um novo deploy.";
+  if(m==="bad_key_format")return "A FACEIT_API_KEY da Vercel tem caracteres inválidos (talvez copiada com bolinhas ou espaços). Copie de novo só o código da chave, sem \"Bearer\".";
   if(m==="auth")return FCP?"A FACEIT recusou a chave configurada no servidor. Confira a variável FACEIT_API_KEY na Vercel.":"Chave de API recusada. Confira se copiou a chave certa (tipo Server side) do painel de desenvolvedores da FACEIT.";
   if(m==="notfound")return "Jogador não encontrado. Confira o nickname exato da FACEIT.";
   if(m==="nocs2")return "Esse jogador não tem CS2 na FACEIT.";
@@ -879,11 +880,11 @@ function fcAuth(){if(!FCP)return Promise.resolve();
   return fetch("/api/auth/me",{headers:{"Accept":"application/json"}}).then(function(r){return r.ok?r.json():null}).then(function(j){
     if(j&&j.logged){if(FC.data&&FC.data.player&&FC.data.player.id!==j.id)FC.data=null;FC.id=j.id;FC.logged=true;if(j.nick)FC.nick=j.nick}
     else{FC.logged=false;FC.id=""}}).catch(function(){})}
-function fcLoginMsg(c){
+function fcLoginMsg(c,d){d=d?" Detalhe: "+d:"";
   if(c==="denied")return "Login cancelado na FACEIT.";
   if(c==="missing_oauth")return "O login com a FACEIT ainda não foi configurado no servidor (falta a variável FACEIT_CLIENT_ID na Vercel).";
   if(c==="bad_state")return "A sessão de login expirou. Clique em Entrar com FACEIT e tente de novo.";
-  if(c==="token_failed")return "A FACEIT recusou o login. Confira o Client ID e a Redirect URL no App Studio.";
+  if(c==="token_failed")return "A FACEIT recusou o login. Confira o Client ID e a Redirect URL no App Studio."+d;
   if(c==="userinfo_failed")return "Não consegui ler seu perfil na FACEIT depois do login.";
   return "Não foi possível entrar com a FACEIT ("+c+")."}
 function fcLogged(){
@@ -968,7 +969,7 @@ var NCW=(function(){
   if(app)new MutationObserver(bind).observe(app,{childList:true,subtree:true});
   api.bind=bind;return api})();
 (function(){var u=new URLSearchParams(location.search),ok=u.get("faceit")==="ok",er=u.get("faceit_error");
-  if(ok||er){view="faceit";if(er)FC.err=fcLoginMsg(er);try{history.replaceState(null,"",location.pathname)}catch(e){}}
+  if(ok||er){view="faceit";if(er)FC.err=fcLoginMsg(er,u.get("faceit_detail"));try{history.replaceState(null,"",location.pathname)}catch(e){}}
   render();load().then(render);
   fcAuth().then(function(){render();if(view==="faceit"){if(ok&&FC.id)fcFetch();else fcMaybe()}})})();
 </script></body></html>

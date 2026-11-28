@@ -8,6 +8,7 @@ const BASE = "https://open.faceit.com/data/v4";
 // Só estes endpoints são repassados (evita que vire um proxy aberto).
 const ALLOWED = [
   /^\/players$/,
+  /^\/players\/[\w-]{8,64}$/,
   /^\/players\/[\w-]{8,64}\/stats\/cs2$/,
   /^\/players\/[\w-]{8,64}\/games\/cs2\/stats$/,
 ];
@@ -32,8 +33,11 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  const key = process.env.FACEIT_API_KEY;
+  // Tira espaços/quebras de linha e a palavra "Bearer", caso tenham vindo junto na hora de colar.
+  const key = (process.env.FACEIT_API_KEY || "").trim().replace(/^Bearer\s+/i, "");
   if (!key) return res.status(500).json({ error: "missing_key" });
+  // Chave com caractere estranho (ex.: bolinhas "•" copiadas do campo escondido) quebra o cabeçalho.
+  if (!/^[\x21-\x7E]+$/.test(key)) return res.status(500).json({ error: "bad_key_format" });
 
   const q = req.query || {};
   const path = typeof q.path === "string" ? q.path : "";
@@ -56,6 +60,6 @@ module.exports = async function handler(req, res) {
     if (r.ok) res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
     return res.status(r.status).send(body);
   } catch (e) {
-    return res.status(502).json({ error: "upstream_unreachable" });
+    return res.status(502).json({ error: "upstream_unreachable", detail: String((e && e.message) || e).slice(0, 120) });
   }
 };
