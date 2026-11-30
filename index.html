@@ -655,38 +655,43 @@ body{overflow-x:clip}
 .ndcnt b{display:block;font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:36px;line-height:1;font-variant-numeric:tabular-nums}
 .ndcnt span{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mu)}
 .ndbar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#1d1d26;margin-top:14px}.ndbar i{display:block;height:100%;transition:width .35s}
-.ndtools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 18px}
-.ndf{display:flex;gap:6px;flex-wrap:wrap}
-.ndf button{background:var(--s1);border:1px solid var(--ln);color:var(--mu);border-radius:99px;padding:7px 14px;font-size:12.5px;cursor:pointer;transition:.15s}
-.ndf button em{font-style:normal;opacity:.6;margin-left:4px;font-variant-numeric:tabular-nums}
-.ndf button:hover{color:var(--tx);border-color:rgba(255,255,255,.22)}
-.ndf button.on{color:#fff;border-color:rgba(255,72,72,.55);background:rgba(255,45,45,.14)}
-.ndtools .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
-.ndg{margin:0 0 16px;padding:18px 20px 14px;border:1px solid var(--ln);border-radius:20px;background:var(--s1)}
-.ndgh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.ndgi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#ff5a5a;background:rgba(255,45,45,.1);border:1px solid rgba(255,72,72,.3)}
-.ndgh h3{margin:0;font-size:17px;text-transform:uppercase;letter-spacing:.5px}.ndgh span{font-size:12px;color:var(--mu)}
-.ndl{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px;align-items:start}
-.ndi{position:relative;display:block;width:100%;text-align:left;padding:14px 16px 14px 20px;border:1px solid var(--ln);border-radius:14px;background:rgba(255,255,255,.02);color:var(--tx);cursor:pointer;font:inherit;transition:border-color .2s,background .2s,transform .12s}
-.ndi:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.04)}.ndi:active{transform:scale(.99)}
-.ndi:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--sc,#3a3a48)}
-.ndi.s1{--sc:#ff4d4d;background:rgba(255,45,45,.07);border-color:rgba(255,72,72,.42)}
-.ndi.s2{--sc:#ffb020;background:rgba(255,176,32,.06);border-color:rgba(255,176,32,.4)}
-.ndi.s3{--sc:#4be08f;background:rgba(75,224,143,.06);border-color:rgba(75,224,143,.4)}
-.ndit{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.ndit b{font-size:14.5px;line-height:1.35;font-weight:600}
-.ndst{flex:none;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid var(--ln);color:#6d6d80;white-space:nowrap}
-.s1 .ndst{color:#ff6b6b;border-color:rgba(255,72,72,.5);background:rgba(255,45,45,.1)}.s2 .ndst{color:#ffb020;border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.1)}.s3 .ndst{color:#4be08f;border-color:rgba(75,224,143,.5);background:rgba(75,224,143,.1)}
-.ndd{display:block;margin:7px 0 0;font-size:12.5px;line-height:1.55;color:var(--mu)}
-.ndtr{display:block;margin:11px 0 0;padding-top:10px;border-top:1px dashed rgba(255,255,255,.14);font-size:12.5px;line-height:1.55;color:var(--tx)}
-.ndtr em{display:block;font-style:normal;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#ff8a8a;margin-bottom:3px}
-.ndempty{padding:26px;text-align:center;color:var(--mu);border:1px dashed var(--ln);border-radius:16px}
-.mpold{margin-top:10px}
+.ndwk{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.ndside{position:sticky;top:96px;display:flex;flex-direction:column;gap:12px}
+.ndnav{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--ln);border-radius:18px;background:var(--s1)}
+.nvsep{margin:10px 10px 4px;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#6d6d80}
+.nvi{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:1px solid transparent;border-radius:12px;background:none;color:var(--mu);font:inherit;font-size:13.5px;text-align:left;cursor:pointer;transition:.15s}
+.nvi:hover{background:rgba(255,255,255,.04);color:var(--tx)}
+.nvi.on{background:rgba(255,45,45,.12);border-color:rgba(255,72,72,.4);color:#fff}
+.nvic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#ff5a5a;background:rgba(255,45,45,.08)}
+.nvt{flex:1;min-width:0;line-height:1.25}
+.nvi em{flex:none;font-style:normal;font-size:11.5px;color:#6d6d80;font-variant-numeric:tabular-nums}.nvi em.hot{color:#fff;background:#c4121c;border-radius:99px;padding:1px 8px;font-weight:700}
+.ndcta{width:100%;padding:12px 16px;font-size:13.5px}.ndcta:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.ndpn{padding:20px 22px 14px;border:1px solid var(--ln);border-radius:20px;background:var(--s1);min-width:0}
+.ndph{display:flex;align-items:center;gap:14px;margin-bottom:6px;padding-bottom:16px;border-bottom:1px solid var(--ln)}
+.ndgi{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#ff5a5a;background:rgba(255,45,45,.1);border:1px solid rgba(255,72,72,.3)}
+.ndph h3{margin:0 0 2px;font-size:20px;text-transform:uppercase;letter-spacing:.4px}.ndph span{font-size:12.5px;color:var(--mu)}
+.ndpg{margin-left:auto;text-align:right;flex:none}.ndpg b{display:block;font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:28px;line-height:1}.ndpg span{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase}
+.ndgl{margin:16px 0 0;font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:#6d6d80}
+.nr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;padding:16px 4px 16px 14px;border-bottom:1px solid rgba(255,255,255,.06);box-shadow:inset 3px 0 0 var(--sc,transparent);transition:background .2s}
+.nr:hover{background:rgba(255,255,255,.02)}
+.nr.s1{--sc:#ff4d4d;background:linear-gradient(90deg,rgba(255,45,45,.07),transparent 60%)}.nr.s2{--sc:#ffb020;background:linear-gradient(90deg,rgba(255,176,32,.06),transparent 60%)}.nr.s3{--sc:#4be08f;background:linear-gradient(90deg,rgba(75,224,143,.06),transparent 60%)}
+.nrm b{display:block;font-size:15px;font-weight:600;line-height:1.35}.nrm span{display:block;margin-top:4px;font-size:12.5px;line-height:1.55;color:var(--mu);max-width:62ch}
+.nsg{display:flex;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.28)}
+.ns{background:none;border:0;border-left:1px solid var(--ln);padding:9px 14px;font:inherit;font-size:12.5px;color:var(--mu);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.ns:first-child{border-left:0}.ns:hover{background:rgba(255,255,255,.06);color:var(--tx)}
+.ns.on{color:#fff;font-weight:600}.ns.s1.on{background:linear-gradient(180deg,#e8141f,#a8101a)}.ns.s2.on{background:linear-gradient(180deg,#d98a10,#a8650a)}.ns.s3.on{background:linear-gradient(180deg,#1fb36a,#12804a)}
+.nrt{grid-column:1/-1;padding:11px 14px;border:1px dashed rgba(255,255,255,.14);border-radius:12px;background:rgba(0,0,0,.2);font-size:12.5px;line-height:1.55}
+.nrt em{display:block;font-style:normal;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#ff8a8a;margin-bottom:3px}
+.ndft{display:flex;justify-content:flex-end;padding:14px 0 4px}
+.ndempty{padding:34px 16px;text-align:center;color:var(--mu)}.ndempty b{display:block;color:var(--tx);font-size:16px;margin-bottom:6px}.ndempty p{margin:0 0 16px;font-size:13.5px}
+.mpold{margin-top:22px}
 .mpold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 2px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--mu);user-select:none}
 .mpold>summary::-webkit-details-marker{display:none}
 .mpold>summary:after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
 .mpold[open]>summary:after{transform:rotate(-135deg) translate(-2px,0)}.mpold>summary:hover{color:var(--tx)}
-@media(max-width:820px){.ndsum{grid-template-columns:1fr;gap:16px}.ndl{grid-template-columns:1fr}}
-@media(max-width:620px){.ndsum{padding:18px 16px}.ndg{padding:14px 12px 10px}.ndtools .btn{width:100%}}
+@media(max-width:960px){.ndwk{grid-template-columns:minmax(0,1fr)}.ndwk>*{min-width:0}.ndside{position:static}.ndnav{flex-direction:row;overflow-x:auto;gap:6px;padding:8px;scrollbar-width:none}.ndnav::-webkit-scrollbar{display:none}.nvsep{display:none}.nvi{flex:none;width:auto;white-space:nowrap}.nvi .nvic{display:none}.nr{grid-template-columns:1fr}.nsg{width:100%}.ns{flex:1;padding:10px 6px}}
+@media(max-width:820px){.ndsum{grid-template-columns:1fr;gap:16px}}
+@media(max-width:620px){.ndsum{padding:18px 16px}.ndpn{padding:16px 14px 10px}.ndph{flex-wrap:wrap}.ndpg{margin-left:0}}
 /* ===== tela de login ===== */
 html.lgo{overflow:hidden}
 #lg{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));background:radial-gradient(900px 480px at 50% -8%,rgba(225,6,0,.24),transparent 70%),linear-gradient(118deg,transparent 62%,rgba(255,45,45,.06) 62.15%,transparent 62.5%),#070707}
@@ -943,62 +948,68 @@ function dend(){window.removeEventListener("pointermove",dmove);window.removeEve
   if(nb.length===r.blocks.length&&nb.indexOf(null)<0&&ns0===ns1){r.blocks=nb;save()}NCW.moved=mvid;render()}
 /* MPC */
 /* ===== MPC: necessidades da mira (clique para marcar) ===== */
-var NF="all",NST=["Não avaliado","Preciso treinar","Evoluindo","Dominado"],
+var 
 NEEDS=[
- {id:"fund",t:"Fundamentos da mira",ic:'<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',items:[
+ {id:"fund",t:"Fundamentos da mira",g:"A base de tudo: onde a mira fica e como ela está configurada.",ic:'<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',items:[
   {id:"cp",n:"Posicionamento da mira (crosshair placement)",s:"Posicionamento da mira",d:"Manter a mira na altura da cabeça e já alinhada com os cantos por onde o inimigo pode aparecer.",cat:"Mira",dur:20,tr:"Deathmatch pensando só na altura da cabeça e mapa de treino de ângulos."},
   {id:"pre",n:"Pré-aim e pré-fire",s:"Pré-aim e pré-fire",d:"Mirar no ponto onde o inimigo vai aparecer e atirar no instante em que ele surge.",cat:"Mira",dur:15,tr:"Mapa de ângulos: passar por cada canto já mirando no ponto mais comum de aparição."},
   {id:"sens",n:"Sensibilidade e pegada do mouse",s:"Sensibilidade e pegada",d:"Uma sensibilidade fixa, mousepad com espaço suficiente e pegada confortável. Trocar toda hora atrapalha a memória muscular.",cat:"Mira",dur:10,tr:"Escolher um valor e manter por pelo menos 2 semanas antes de mudar."},
   {id:"xh",n:"Configuração da mira (crosshair)",s:"Configuração da mira",d:"Mira simples, visível em mapas claros e escuros e sem tamanho exagerado.",cat:"Mira",dur:10,tr:"Testar a mira em vários mapas e fixar a que você enxerga melhor."}]},
- {id:"mec",t:"Mecânica",ic:'<path d="M4 12h15M13 6l6 6-6 6"/>',items:[
+ {id:"mec",t:"Mecânica",g:"Os movimentos do mouse: rápidos, contínuos e finos.",ic:'<path d="M4 12h15M13 6l6 6-6 6"/>',items:[
   {id:"flick",n:"Flicks (movimento rápido até o alvo)",s:"Flicks",d:"Levar a mira ao alvo em um movimento só, sem corrigir várias vezes.",cat:"Mira",dur:15,tr:"Cenários de flick no Aim Lab ou no Kovaak's, aumentando a velocidade aos poucos."},
   {id:"track",n:"Tracking (acompanhar o alvo)",s:"Tracking",d:"Manter a mira no alvo enquanto ele se mexe, sem puxar nem atrasar.",cat:"Mira",dur:15,tr:"Cenários de tracking contínuo, começando devagar."},
   {id:"micro",n:"Micro-ajustes",s:"Micro-ajustes",d:"Corrigir a mira com pequenos movimentos depois do flick, sem passar do alvo.",cat:"Mira",dur:10,tr:"Cenários de precisão com alvos pequenos."},
   {id:"hsh",n:"Precisão de headshot",s:"Precisão de headshot",d:"Acertar a cabeça, e não o corpo, nos primeiros tiros do duelo.",cat:"Deathmatch",dur:20,tr:"Deathmatch só de headshot por uma rodada."}]},
- {id:"arm",t:"Armas e spray",ic:'<circle cx="6" cy="18" r="1.6"/><circle cx="10" cy="13" r="1.6"/><circle cx="13" cy="9" r="1.6"/><circle cx="16" cy="6" r="1.6"/><circle cx="19" cy="9" r="1.6"/>',items:[
+ {id:"arm",t:"Armas e spray",g:"Como cada arma se comporta e como controlá-la.",ic:'<circle cx="6" cy="18" r="1.6"/><circle cx="10" cy="13" r="1.6"/><circle cx="13" cy="9" r="1.6"/><circle cx="16" cy="6" r="1.6"/><circle cx="19" cy="9" r="1.6"/>',items:[
   {id:"recoil",n:"Controle de spray (AK-47 e M4)",s:"Controle de spray",d:"Conhecer o padrão do recuo e compensar com o mouse até o pente acabar.",cat:"Recoil",dur:20,tr:"Mapa de recoil do workshop: repetir o spray na parede até decorar o padrão."},
   {id:"burst",n:"Rajadas curtas e taps",s:"Rajadas e taps",d:"Em média e longa distância, atirar em taps ou rajadas de 2 a 4 balas em vez de gastar o pente.",cat:"Recoil",dur:15,tr:"Deathmatch usando só taps e rajadas curtas."},
   {id:"awp",n:"AWP",s:"AWP",d:"Mira na luneta, tempo de reação e posição antes do tiro.",cat:"Mira",dur:15,tr:"Deathmatch com AWP ou mapa de treino de AWP."},
   {id:"pist",n:"Pistolas (Desert Eagle, USP, Glock)",s:"Pistolas",d:"Boa precisão nos rounds de pistola e nos rounds de economia.",cat:"Mira",dur:10,tr:"Deathmatch só com pistola."}]},
- {id:"mov",t:"Movimento",ic:'<path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/>',items:[
+ {id:"mov",t:"Movimento",g:"Parar, andar e espiar sem perder a precisão.",ic:'<path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/>',items:[
   {id:"cs",n:"Counter-strafe",s:"Counter-strafe",d:"Parar o personagem por completo antes de atirar, para o tiro sair preciso.",cat:"Mira",dur:15,tr:"Mapa de treino de movimento: andar, soltar a tecla oposta e só então atirar."},
   {id:"mvs",n:"Atirar em movimento",s:"Atirar em movimento",d:"Trocas curtas de lado para dificultar o tiro do inimigo, sem perder a precisão.",cat:"Deathmatch",dur:15,tr:"Deathmatch focando em strafes curtos entre os tiros."},
   {id:"peek",n:"Tipos de peek (jiggle, wide, shoulder)",s:"Tipos de peek",d:"Escolher o peek certo para cada duelo e saber o que cada um revela ao inimigo.",cat:"Deathmatch",dur:15,tr:"Treinar cada peek em um mapa de prática e depois em deathmatch."}]},
- {id:"hab",t:"Rotina e hábitos",ic:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',items:[
+ {id:"hab",t:"Rotina e hábitos",g:"O que fazer antes, durante e depois de treinar.",ic:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',items:[
   {id:"warm",n:"Aquecimento diário",s:"Aquecimento diário",d:"De 10 a 20 minutos antes de jogar, sempre na mesma ordem.",cat:"Aquecimento",dur:15,tr:"Flick, tracking e deathmatch curto, nessa ordem."},
   {id:"dm",n:"Deathmatch com objetivo",s:"Deathmatch com objetivo",d:"Jogar deathmatch com uma meta clara (uma arma, só headshot, só taps) em vez de jogar no automático.",cat:"Deathmatch",dur:25,tr:"Escolher uma meta por sessão e anotar o resultado."},
   {id:"demo",n:"Revisão de demos",s:"Revisão de demos",d:"Rever os duelos perdidos para ver se o erro foi mira, posição ou decisão.",cat:"Demo review",dur:25,tr:"Assistir a 3 duelos perdidos e anotar a causa de cada um."},
   {id:"ergo",n:"Postura e ergonomia",s:"Postura e ergonomia",d:"Monitor na altura dos olhos, cadeira regulada e pulso apoiado para evitar dor e cansaço.",cat:"Outro",dur:5,tr:"Ajustar a mesa e a cadeira e fazer pausas durante a sessão."}]},
- {id:"men",t:"Mentalidade",ic:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',items:[
+ {id:"men",t:"Mentalidade",g:"Cabeça fria e corpo descansado para manter o nível.",ic:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',items:[
   {id:"foc",n:"Foco e calma entre rounds",s:"Foco e calma",d:"Não deixar um erro derrubar os próximos duelos. Respirar e voltar ao básico.",cat:"Competitivo",dur:10,tr:"Definir uma frase de reset e usá-la depois de cada round perdido."},
   {id:"rest",n:"Sono e descanso",s:"Sono e descanso",d:"Reflexo e precisão caem muito com sono ruim ou sessões longas demais.",cat:"Descanso",dur:10,tr:"Pausas curtas a cada hora e horário fixo para dormir."},
   {id:"log",n:"Anotar erros e acertos",s:"Anotar erros e acertos",d:"Depois de cada partida, escrever um erro e um acerto para saber o que treinar a seguir.",cat:"Demo review",dur:5,tr:"Usar um bloco de notas ao fim de cada partida."}]}
 ];
+var NG="fund",NSTAR='<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>';
 function ndSt(id){return(S.needs&&S.needs[id])||0}
+function ndIco(p){return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
 function ndMake(){
   var bl=[];NEEDS.forEach(function(g){g.items.forEach(function(it){if(ndSt(it.id)===1)bl.push({id:uid_(),name:it.s,mode:"dur",dur:it.dur,kills:20,cat:it.cat,desc:it.tr,notes:""})})});
   if(!bl.length)return;
   edit={isNew:true,id:uid_(),name:"Prioridades da mira",desc:"Criada a partir do MPC com o que a sua mira precisa.",repeat:"weekly",days:[1,2,3,4,5],date:ymd(),blocks:bl};view="routines";render();window.scrollTo(0,0)}
+function ndRow(i,st){
+  var seg=[[1,"Preciso treinar"],[2,"Evoluindo"],[3,"Dominado"]].map(function(x){return '<button type="button" class="ns s'+x[0]+(st===x[0]?' on':'')+'" data-a="needset" data-id="'+i.id+'" data-s="'+x[0]+'" aria-pressed="'+(st===x[0])+'">'+x[1]+'</button>'}).join("");
+  return '<div class="nr s'+st+'"><div class="nrm"><b>'+esc(i.n)+'</b><span>'+esc(i.d)+'</span></div><div class="nsg">'+seg+'</div>'
+   +(st===1?'<div class="nrt"><em>Treino sugerido · '+i.dur+' min</em>'+esc(i.tr)+'</div>':'')+'</div>'}
 function renderNeeds(){
   var all=[];NEEDS.forEach(function(g){g.items.forEach(function(i){all.push(i)})});
   var c=[0,0,0,0],tot=all.length;all.forEach(function(i){c[ndSt(i.id)]++});
-  var fl=[["all","Todas",tot],["1","Preciso treinar",c[1]],["2","Evoluindo",c[2]],["3","Dominado",c[3]],["0","Não avaliado",c[0]]],
-   pc=function(x){return(x/tot*100).toFixed(1)+"%"};
-  var h='<div class="ndw"><div class="ndsum"><div><h2>O que a sua mira precisa</h2><p>Clique em cada item para marcar como <b>Preciso treinar</b>, <b>Evoluindo</b> ou <b>Dominado</b>. O que ficar em “Preciso treinar” vira uma rotina com um clique.</p></div>'
+  var pc=function(x){return(x/tot*100).toFixed(1)+"%"},cur=(NG==="prio"||NEEDS.some(function(g){return g.id===NG}))?NG:"fund";
+  var h='<div class="ndw"><div class="ndsum"><div><h2>O que a sua mira precisa</h2><p>Marque como você está em cada item. O que ficar em <b>Preciso treinar</b> aparece em <b>Minhas prioridades</b> e vira uma rotina com um clique.</p></div>'
    +'<div><div class="ndcnt"><div><b style="color:#ff6b6b">'+c[1]+'</b><span>Preciso treinar</span></div><div><b style="color:#ffb020">'+c[2]+'</b><span>Evoluindo</span></div><div><b style="color:#4be08f">'+c[3]+'</b><span>Dominado</span></div></div>'
-   +'<div class="ndbar"><i style="width:'+pc(c[3])+';background:#4be08f"></i><i style="width:'+pc(c[2])+';background:#ffb020"></i><i style="width:'+pc(c[1])+';background:#ff4d4d"></i></div></div></div>'
-   +'<div class="ndtools"><div class="ndf">'+fl.map(function(f){return '<button type="button" class="'+(NF===f[0]?"on":"")+'" data-a="needf" data-f="'+f[0]+'">'+f[1]+' <em>'+f[2]+'</em></button>'}).join("")+'</div>'
-   +'<button class="btn cta" data-a="needmk"'+(c[1]?'':' disabled')+'>Criar rotina com as prioridades'+(c[1]?' ('+c[1]+')':'')+'</button></div>';
-  var shown=0;
-  NEEDS.forEach(function(g){
-    var it=g.items.filter(function(i){return NF==="all"||String(ndSt(i.id))===NF});if(!it.length)return;shown+=it.length;
-    var gm=g.items.filter(function(i){return ndSt(i.id)>0}).length;
-    h+='<div class="ndg"><div class="ndgh"><div class="ndgi"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+g.ic+'</svg></div><div><h3>'+g.t+'</h3><span>'+gm+' de '+g.items.length+' avaliados</span></div></div><div class="ndl">'
-     +it.map(function(i){var st=ndSt(i.id);
-       return '<button type="button" class="ndi s'+st+'" data-a="need" data-id="'+i.id+'"><span class="ndit"><b>'+esc(i.n)+'</b><span class="ndst">'+NST[st]+'</span></span><span class="ndd">'+esc(i.d)+'</span>'
-        +(st===1?'<span class="ndtr"><em>Treino sugerido · '+i.dur+' min</em>'+esc(i.tr)+'</span>':'')+'</button>'}).join("")+'</div></div>'});
-  if(!shown)h+='<div class="ndempty">Nenhum item nesta categoria ainda. Clique em um item de “Todas” para marcá-lo.</div>';
-  return h+'</div>'}
+   +'<div class="ndbar"><i style="width:'+pc(c[3])+';background:#4be08f"></i><i style="width:'+pc(c[2])+';background:#ffb020"></i><i style="width:'+pc(c[1])+';background:#ff4d4d"></i></div></div></div>';
+  h+='<div class="ndwk"><div class="ndside"><nav class="ndnav"><button type="button" class="nvi'+(cur==="prio"?" on":"")+'" data-a="needg" data-g="prio"><span class="nvic">'+ndIco(NSTAR)+'</span><span class="nvt">Minhas prioridades</span><em class="'+(c[1]?"hot":"")+'">'+c[1]+'</em></button><div class="nvsep">Categorias</div>'
+   +NEEDS.map(function(g){var ev=g.items.filter(function(i){return ndSt(i.id)>0}).length;return '<button type="button" class="nvi'+(cur===g.id?" on":"")+'" data-a="needg" data-g="'+g.id+'"><span class="nvic">'+ndIco(g.ic)+'</span><span class="nvt">'+g.t+'</span><em>'+ev+'/'+g.items.length+'</em></button>'}).join("")
+   +'</nav><button class="btn cta ndcta" data-a="needmk"'+(c[1]?'':' disabled')+'>Criar rotina com as prioridades'+(c[1]?' ('+c[1]+')':'')+'</button></div>';
+  if(cur==="prio"){
+    var pr=NEEDS.map(function(g){return{g:g,it:g.items.filter(function(i){return ndSt(i.id)===1})}}).filter(function(x){return x.it.length});
+    h+='<section class="ndpn"><div class="ndph"><div class="ndgi">'+ndIco(NSTAR)+'</div><div><h3>Minhas prioridades</h3><span>Tudo o que você marcou como “Preciso treinar”. Daqui sai a sua rotina.</span></div></div>'
+     +(pr.length?pr.map(function(x){return '<div class="ndgl">'+x.g.t+'</div>'+x.it.map(function(i){return ndRow(i,1)}).join("")}).join(""):'<div class="ndempty"><b>Nada marcado ainda</b><p>Escolha uma categoria ao lado e marque o que a sua mira precisa treinar.</p><button class="btn g" data-a="needg" data-g="fund">Começar por Fundamentos</button></div>')+'</section>'}
+  else{
+    var k=NEEDS.map(function(g){return g.id}).indexOf(cur),g=NEEDS[k],nx=NEEDS[k+1],ev=g.items.filter(function(i){return ndSt(i.id)>0}).length;
+    h+='<section class="ndpn"><div class="ndph"><div class="ndgi">'+ndIco(g.ic)+'</div><div><h3>'+g.t+'</h3><span>'+g.g+'</span></div><div class="ndpg"><b>'+ev+'/'+g.items.length+'</b><span>avaliados</span></div></div>'
+     +g.items.map(function(i){return ndRow(i,ndSt(i.id))}).join("")
+     +'<div class="ndft"><button class="btn g" data-a="needg" data-g="'+(nx?nx.id:"prio")+'">'+(nx?'Próxima: '+nx.t+' →':'Ver minhas prioridades →')+'</button></div></section>'}
+  return h+'</div></div>'}
 function renderMPC(){
   var head='<div class="dash mrh"><div><div class="tag3">MPC <b>•</b> Necessidades da mira</div><h1 class="h1i">Mapa de progresso <span class="or">competitivo</span></h1></div><div></div></div>';
   return head+renderNeeds()+(S.routines.length?'<details class="mpold"><summary>Mapa das rotinas · últimos 14 dias</summary>'+renderMPCOld()+'</details>':'')}
@@ -1098,8 +1109,8 @@ document.addEventListener("click",function(ev){
   else if(a==="fccust"){FC.cust=!FC.cust;render()}
   else if(a==="fctile"){var fi=FC.show.indexOf(id);if(fi>-1)FC.show.splice(fi,1);else FC.show.push(id);fcShowSave();render()}
   else if(a==="fcreset"){FC.show=FCDEF.slice();fcShowSave();render()}
-  else if(a==="need"){var nx=(ndSt(id)+1)%4;S.needs=S.needs||{};if(nx)S.needs[id]=nx;else delete S.needs[id];save();render()}
-  else if(a==="needf"){NF=n.dataset.f||"all";render()}
+  else if(a==="needset"){var sv=+n.dataset.s;S.needs=S.needs||{};if(ndSt(id)===sv)delete S.needs[id];else S.needs[id]=sv;save();render()}
+  else if(a==="needg"){NG=n.dataset.g||"fund";render()}
   else if(a==="needmk")ndMake()
   else if(a==="tog")toggle(n.dataset.r,n.dataset.b);
   else if(a==="new"){edit={isNew:true,id:uid_(),name:"",desc:"",repeat:"weekly",days:[],date:ymd(),blocks:[]};render()}
